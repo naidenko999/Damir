@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Поздравление с 8 Марта</title>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+background:linear-gradient(135deg,#ffd6e7,#ffeef5);
+}
+
+h1{
+color:#d63384;
+}
+
+.section{
+background:white;
+margin:20px auto;
+padding:20px;
+border-radius:15px;
+width:80%;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+select{
+padding:10px;
+font-size:16px;
+border-radius:10px;
+}
+
+button{
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:12px;
+background:#ff4da6;
+color:white;
+cursor:pointer;
+margin-top:15px;
+}
+
+button:hover{
+background:#ff1a8c;
+}
+
+.confetti{
+position:fixed;
+top:-10px;
+font-size:24px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(360deg);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🌸 С 8 Марта 🌸</h1>
+
+<div class="section">
+
+<h2>Кого поздравляем?</h2>
+
+<select onchange="changePerson(this.value)">
+<option value="mom">Маму</option>
+<option value="grandma">Бабушку</option>
+<option value="sister">Сестру</option>
+</select>
+
+<p id="greeting">
+Дорогая мама! Поздравляю тебя с 8 Марта! Спасибо за твою заботу, доброту и любовь!
+</p>
+
+</div>
+
+<div class="section">
+
+<h2>✨ Комплименты</h2>
+
+<p>Ты очень добрая</p>
+<p>Ты невероятно заботливая</p>
+<p>Ты самая красивая</p>
+<p>Ты очень умная</p>
+<p>Ты всегда поддерживаешь</p>
+<p>Ты делаешь мир светлее</p>
+<p>Ты вдохновляешь</p>
+<p>Ты сильная и мудрая</p>
+<p>Ты даришь тепло</p>
+<p>Ты замечательная</p>
+<p>Ты самая лучшая</p>
+<p>С тобой всегда уютно</p>
+<p>Ты приносишь радость</p>
+<p>Ты очень талантливая</p>
+<p>Ты самая прекрасная</p>
+
+</div>
+
+<div class="section">
+
+<h2>🌷 Пожелания</h2>
+
+<p>Счастья каждый день</p>
+<p>Крепкого здоровья</p>
+<p>Много радости</p>
+<p>Улыбок и хорошего настроения</p>
+<p>Любви и тепла</p>
+<p>Исполнения всех мечт</p>
+<p>Удачи во всех делах</p>
+<p>Ярких и счастливых моментов</p>
+<p>Много приятных сюрпризов</p>
+<p>Спокойствия и гармонии</p>
+<p>Пусть каждый день будет солнечным</p>
+<p>Пусть всегда будет повод для улыбки</p>
+<p>Пусть рядом будут любимые люди</p>
+<p>Пусть жизнь будет яркой и красивой</p>
+<p>Пусть мечты сбываются</p>
+
+</div>
+
+<div class="section">
+
+<h2>🎉 Конфетти</h2>
+<button onclick="confetti()">Нажми для праздника</button>
+
+</div>
+
+<script>
+
+function changePerson(person){
+
+let text="";
+
+if(person==="mom"){
+text="Дорогая мама! Поздравляю тебя с 8 Марта! Спасибо за твою заботу, доброту и любовь!";
+}
+
+if(person==="grandma"){
+text="Дорогая бабушка! Поздравляю тебя с 8 Марта! Ты самая мудрая, добрая и любимая!";
+}
+
+if(person==="sister"){
+text="Дорогая сестра! Поздравляю тебя с 8 Марта! Ты весёлая, классная и очень замечательная!";
+}
+
+document.getElementById("greeting").innerText=text;
+
+}
+
+function confetti(){
+
+const symbols=["💖","🌸","🌷","💐","🌺"];
+
+for(let i=0;i<80;i++){
+
+let conf=document.createElement("div");
+conf.classList.add("confetti");
+
+conf.innerHTML=symbols[Math.floor(Math.random()*symbols.length)];
+
+conf.style.left=Math.random()*100+"vw";
+conf.style.animationDuration=(3+Math.random()*3)+"s";
+
+document.body.appendChild(conf);
+
+setTimeout(()=>{conf.remove()},6000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html> 
